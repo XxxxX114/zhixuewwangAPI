@@ -1,0 +1,11 @@
+.venv/
+cookie.txt
+captures/
+out/
+reference/
+recon/*
+!recon/js/
+recon/js/*
+!recon/js/endpoints.txt
+__pycache__/
+*.pyc

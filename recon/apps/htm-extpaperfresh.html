@@ -1,0 +1,139 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta name="viewport" content="width=device-width,initial-scale=1"><!--去除浏览器请求头http referer--><!-- <meta name="referrer" content="no-referrer" /> --><link type="image/x-icon" href="//static.zhixue.com/zhixue.ico" rel="shortcut icon"><title>智学网</title><!-- 使用CDN加速的CSS文件，配置在vue.config.js下 --><!-- 使用CDN的JS文件 --><link href="https://bj.download.cycore.cn/web-channel/libs/vue/2.6.11/vue.runtime.min.js" rel="preload" as="script"><link href="https://bj.download.cycore.cn/web-channel/libs/vue-router/3.2.0/vue-router.min.js" rel="preload" as="script"><link href="https://bj.download.cycore.cn/web-channel/libs/vuex/3.5.1/vuex.min.js" rel="preload" as="script"><link href="https://bj.download.cycore.cn/web-channel/libs/axios/0.21.0/axios.min.js" rel="preload" as="script"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/loading.css" rel="stylesheet"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/chunk-vendors.9736a018.css" rel="preload" as="style"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/elementui.1fa895ee.css" rel="preload" as="style"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/index.801e27b3.css" rel="preload" as="style"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/chunk-vendors.72828fa7.js" rel="preload" as="script"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/elementui.70557b1c.js" rel="preload" as="script"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/index.b81ecf11.js" rel="preload" as="script"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/elementui.1fa895ee.css" rel="stylesheet"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/chunk-vendors.9736a018.css" rel="stylesheet"><link href="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/css/index.801e27b3.css" rel="stylesheet"></head><body><div id="inHeader"><script type="module" crossorigin src="https://static.zhixue.com/newcommonhead/1.0.1751/assets/header-B1r0-dbh.js"></script>
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/modulepreload-polyfill-B5Qt9EMX.js">
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zhixue-CT2CZcwX.js">
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/polyfills-Bv3x5-SN.js">
+<link rel="stylesheet" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zhixue-DPauUzE_.css">
+<script>
+  try {
+    if (window.parent && window.parent.zx_subAppReady) {
+      window.parent.zx_subAppReady(window);
+    } else if (window.top && window.top.zx_subAppReady) {
+      // 兼容子应用iframe嵌套iframe场景
+      window.top.zx_subAppReady(window);
+    }
+  } catch (e) { }
+  window.highLightHeadMenu = function (menuCode) {
+    window.tempHighLightHeadMenu = menuCode;
+  }
+  window.isDxqrqPackagePromise = []
+  window.isDxqrqPackage = function () {
+    return new Promise(function (resolve, reject) {
+      window.isDxqrqPackagePromise.push(resolve);
+    })
+  }
+</script>
+<div class="header-app-container hidden" id="headerApp"></div>
+<script src="https://www.jyyun.com/ebgnavigation/ebgnavigation.min.js"></script>
+<!-- <script>
+  // 只有在非 wujie 环境下才加载 SDK
+  if (!window.__POWERED_BY_WUJIE__) {
+    var script = document.createElement('script');
+    script.src = 'https://www.jyyun.com/ebgnavigation/ebgnavigation.min.js';
+    document.head.appendChild(script);
+  }
+</script> -->
+
+<script>
+  var msg = {};
+  var events = {};
+  window.HeaderEventListener = {
+    // 订阅
+    on: function (type, fn) {
+      (events[type] || (events[type] = [])).push(fn);
+      if (msg[type] !== void 0) {
+        fn.apply(null, msg[type]);
+      }
+    },
+    // 发布
+    emit: function (type) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      msg[type] = args;
+      var eventList = events[type] || [];
+      for (var i = 0; i < eventList.length; i++) {
+        eventList[i].apply(null, args);
+      }
+    },
+    // 删除
+    off: function (type) {
+      if (events[type]) {
+        events[type] = null;
+      }
+    }
+  };
+  console.log('window.HeaderEventListener', window.HeaderEventListener)
+</script>
+<script>
+    (function (w, d, s) {
+      var l = 'EDUCollector';
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      w[l] = {};
+      var c = w[l];
+      c._o = function (a) {
+        return function () {
+          (c._e = c._e || []).push([a, arguments]);
+        };
+      };
+      var e = ['init', 'trackEvent', 'setUserId', 'extendLogInfo'];
+      for (var i in e) {
+        c[e[i]] = c._o.call(null, e[i]);
+      }
+      j.async = true;
+      j.src = 'https://dcp.changyan.com/dcp-js/entry.js';
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script');
+</script></div><!--加载中的动画--><div id="Loading"><div class="loader-inner ball-beat"><div></div><div></div><div></div></div></div><div id="app"></div><!-- mathjax引用，注意环境，test和www，要区分 --><script src="https://static.zhixue.com/common/intercept/1.0.0/zxCustomUrlIntercept.js"></script><script src="https://static.zhixue.com/common/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML" defer></script><!-- 埋点sdk引入 --><script>(function (window, d, s) {
+      var l = 'EDUCollector';
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var w = window;
+      w[l] = {};
+      var c = w[l];
+      c._o = function (a) {
+        return function () {
+          // eslint-disable-next-line prefer-rest-params
+          (c._e = c._e || []).push([a, arguments]);
+        };
+      };
+      var e = ['init', 'trackEvent', 'setUserId', 'extendLogInfo'];
+      for (var i in e) {
+        c[e[i]] = c._o.call(null, e[i]);
+      }
+      j.async = true;
+      j.src = 'https://dcp.changyan.com/dcp-js/entry.js';
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script');</script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/jquery.min.js"></script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/ckeditor4.16/servicePath.js"></script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/ckeditor4.16/ckeditor.js?v=1013"></script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/ckeditor4.16/ckeHelp.js?v=1013"></script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/gt4.js"></script><script>// checkBrowser();
+    // 验证浏览器
+    /*function checkBrowser() {
+      var userAgent = navigator.userAgent.toLowerCase();
+      if (userAgent.indexOf('trident') > -1 && userAgent.indexOf('rv:11.0') > -1) {
+        result = false;
+        document.body.removeChild(document.getElementById('Loading'));
+        document.write("<div class='ie-tips'>检测到当前浏览器为IE内核，暂不支持查看，建议下载Chrome浏览器进行使用。</div>")
+      }
+    }*/</script><!-- 使用 CDN 加速的 JS 文件，配置在 vue.config.js 下 --><script src="https://bj.download.cycore.cn/web-channel/libs/vue/2.6.11/vue.runtime.min.js"></script><script src="https://bj.download.cycore.cn/web-channel/libs/vue-router/3.2.0/vue-router.min.js"></script><script src="https://bj.download.cycore.cn/web-channel/libs/vuex/3.5.1/vuex.min.js"></script><script src="https://bj.download.cycore.cn/web-channel/libs/axios/0.21.0/axios.min.js"></script><script>window.onload = function () {
+      window.isDxqrqPackage && window.isDxqrqPackage().then(res => {
+        if (res) {
+          window.highLightHeadMenu && window.highLightHeadMenu("dxqrqExam");
+        } else {
+          window.highLightHeadMenu && window.highLightHeadMenu("papersBank");
+        }
+      }).catch(err => {
+        window.highLightHeadMenu && window.highLightHeadMenu("papersBank");
+      })
+    }
+
+    function removeKeysStartingWith(prefix) {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const key = sessionStorage.key(i);
+        if (key.startsWith(prefix)) {
+          sessionStorage.removeItem(key);
+        }
+      }
+    }
+    window.onbeforeunload = function () {
+      // 在这里编写需要在页面跳转之前执行的代码
+      removeKeysStartingWith("homeworkTaskCondition");
+      removeKeysStartingWith("homeworkListCondition");
+      removeKeysStartingWith("homeworkSchoolCondition");
+    };</script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/elementui.70557b1c.js"></script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/chunk-vendors.72828fa7.js"></script><script src="https://static.zhixue.com/htm-paperfresh-pc/product/503704/dist/js/index.b81ecf11.js"></script></body></html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta name="renderer" content="webkit" />
+    <meta content="text/html;charset=UTF-8" http-equiv="content-type" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta http-equiv="cache-control" content="max-age=600" />
+    <title>智学网 | 智学网登录</title>
+    <meta name="keywords" content="智学网登录，智学网查分，智学网看成绩，智学网阅卷，智学网成绩" />
+    <meta
+      name="description"
+      content="智学网是通过为学校提供海量题库，智学网阅卷，在线评测等功能收集数据，为学生提供智学网查分，考试报告，试题解析，个性化学习，为家长提供成绩分析，学习周报，教师通知等服务的在线教育平台与应用工具"
+    />
+    <link rel="canonical" href="https://www.zhixue.com/login.html" />
+    <script>
+      var theUrl = window.location.href;
+      var aliJsUrl = "";
+      var aliEnv = "";
+      if (theUrl.indexOf("test.zhixue.com") > -1 || theUrl.indexOf("localhost") > -1) {
+        // 开发/测试
+        aliJsUrl = "//test.zhixue.com/static/bl.js";
+        aliEnv="daily";
+      } else {
+        // 现网
+        aliJsUrl = "//www.zhixue.com/static/bl.js";
+        aliEnv="prod";
+      }
+    
+      !(function(c,b,d,a){c[a]||(c[a]={});c[a].config=
+          {
+            pid:"c6tm64jvv9@6dbd359c203d072",
+            appType:"web",
+            imgUrl:"https://arms-retcode.aliyuncs.com/r.png?",
+            sendResource:true,
+            environment: aliEnv,
+            behavior:false,
+            disableHook:true,
+            enableApiCors: true,
+            ignore:{
+              ignoreApis: ['help.zhixue.com/help/']
+            }
+          };
+        with(b)with(head)with(insertBefore(createElement("script"),firstChild))setAttribute("crossorigin","",src=d)
+        })(window,document,aliJsUrl,"__bl");
+    </script>
+    <link type="image/x-icon" href="//static.zhixue.com/zhixue.ico?v=2?2026-08-25T15:41:15.409Z" rel="shortcut icon" />
+    <link type="text/css" rel="stylesheet" href="//static.zhixue.com/tlsysapp/public/401007/module/global/css_new/base.css?2026-08-25T15:41:15.409Z" />
+    <link type="text/css" rel="stylesheet" href="//static.zhixue.com/tlsysapp/public/401007/module/global/css_new/container_login.css?2026-08-25T15:41:15.409Z" />
+    <link type="text/css" rel="stylesheet" href="//static.zhixue.com/tlsysapp/public/401007/module/global/css_new/common_foot.css?2026-08-25T15:41:15.409Z" />
+    <link type="text/css" rel="stylesheet" href="//static.zhixue.com/tlsysapp/public/401007/module/global/css_new/fullpage.min.css?2026-08-25T15:41:15.409Z" />
+    <link type="text/css" rel="stylesheet" href="//static.zhixue.com/tlsysapp/public/401007/module/global/css_new/real_name_certify.css?2026-08-25T15:41:15.409Z" />
+    <link type="text/css" rel="stylesheet" href="//static.zhixue.com/tlsysapp/public/401007/module/global/css_new/validate_identity.css?2026-08-25T15:41:15.409Z" />
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/module/global/js/jquery/jquery.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/module/global/js/jquery/jquery.cookie.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/module/global/js/jquery/jquery.fullPage.min.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/module/global/js/common.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/checkValidCas.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript">
+      // 指定域名下清除指定cookie
+      (function() {
+        var clearDomains = ['test.zhixue.com', 'www.zhixue.com', 'edc.zhixue.com'];
+        var matchesHost = clearDomains.some(function(host) { return window.location.origin.includes(host); });
+        if (matchesHost) {
+          console.log('开始清除多余的cookie，保留登录流程必需的cookie');
+          // 保留登录流程必需的cookie
+          var protectKeys = ['isJump', 'tlsysSessionId', 'JSESSIONID', 'loginFrom', 'pc_client', 'deviceId'];
+          document.cookie.split(';').forEach(function(c) {                                                               
+            var key = c.trim().split('=')[0];                                                                            
+            if (protectKeys.indexOf(key) === -1) {                                                                       
+              // 清除当前域的                                                                                          
+              document.cookie = key + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+              // 清除父域 .zhixue.com 的
+              document.cookie = key + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.zhixue.com';
+            }
+          });
+        }
+      })();
+
+      var basePath = '/tlsysapp'
+      var nextpageUrl = Request.QueryString('nextpage')
+      if (!nextpageUrl) {
+        nextpageUrl = './redirectIndex'
+      }
+      var loginFrom = Request.QueryString('loginFrom')
+      if (loginFrom) {
+        document.cookie = 'loginFrom=' + loginFrom + '; path=/'
+      }
+      var ecsplatformid = Request.QueryString('ecsplatformid')
+      if (ecsplatformid) {
+        document.cookie = 'ecsplatformid=' + ecsplatformid + '; path=/'
+      }
+
+      function isElectron() {
+        if (typeof window !== 'undefined' && window.process && window.process.type === 'renderer') {
+          return true
+        }
+        if (typeof process !== 'undefined' && process.versions && !!process.versions.electron) {
+          return true
+        }
+        if (typeof window !== 'undefined' && window.electronAPI) {
+          return true
+        }
+        if (typeof window !== 'undefined' && typeof window.require === 'function') {
+          try {
+            var electron = window.require('electron')
+            return !!electron
+          } catch (e) {
+            return false
+          }
+        }
+        return false
+      }
+
+      document.cookie = 'pc_client=' + (isElectron() ? '1' : '0') + '; path=/'
+
+      ;(function syncZxContainerMarkToCookie() {
+        var prefix = 'zx_container_mark_'
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var lsKey = localStorage.key(i)
+            if (!lsKey || lsKey.indexOf(prefix) !== 0) continue
+            var id = lsKey.substring(prefix.length)
+            if (!id) continue
+            var raw = localStorage.getItem(lsKey)
+            var flag = '0'
+            if (raw) {
+              try {
+                var parsed = JSON.parse(raw)
+                if (parsed && parsed.data === 'new') flag = '1'
+              } catch (e) {}
+            }
+            document.cookie = id + '_newWebFlag=' + flag + '; path=/'
+          }
+        } catch (e) {}
+      })()
+
+      $.getJSON('./loginState/', {}, function (data) {
+        if (data.result == 'success') {
+          document.location.href = decodeURIComponent(nextpageUrl)
+        } else {
+          var casUrl = data['casUrl']
+          var serviceUrl = data['serviceUrl']
+          checkValidCas(casUrl, serviceUrl, 20000, function (data) {
+            if (data.result == 'success') {
+              document.location.href = decodeURIComponent(nextpageUrl)
+            } else {
+              var from = getCookie('loginFrom')
+              if (from == 'cloudPlatform') {
+                document.location.href = 'http://www.jyyun.com/desktop/login/'
+              }
+            }
+          })
+        }
+      })
+
+      var theUrl = window.location.href
+      var ssoAcUrl = ''
+      if (theUrl.indexOf('test.zhixue.com') > -1 || theUrl.indexOf('localhost') > -1) {
+        // 开发/测试
+        ssoAcUrl = '//test-open.changyan.com/sso/ac'
+      } else {
+        // 现网
+        ssoAcUrl = '//open.changyan.com/sso/ac'
+      }
+      var isJump = getCookie('isJump')
+      if (isJump == '' || isJump != 'true') {
+        document.cookie = 'isJump=true'
+        window.location.href = ssoAcUrl + '?service=' + encodeURIComponent(window.location.href)
+      }
+
+      function getCookie(c_name) {
+        if (document.cookie.length > 0) {
+          var c_start = document.cookie.indexOf(c_name + '=')
+          if (c_start != -1) {
+            c_start = c_start + c_name.length + 1
+            var c_end = document.cookie.indexOf(';', c_start)
+            if (c_end == -1) c_end = document.cookie.length
+            return unescape(document.cookie.substring(c_start, c_end))
+          }
+        }
+        return ''
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="slide" id="slide" style="display: none"></div>
+    <div class="slide-div" id="slide-div" style="display: none">
+      <div class="protocol-head">
+        <span id="simple-title">协议声明</span>
+        <span id="complex-title" style="display: none">協議聲明</span>
+        <a
+          class="switch-language-btn"
+          id="switchLanguageBtn"
+          data-type="simple"
+          >切换澳门繁体版</a
+        >
+      </div>
+      <div class="protocol-body" id="simple-protocol">
+        <div>感谢您信任并使用智学网产品与服务，我们非常重视并保障您的各项权益！</div>
+        <br />
+        <div>
+          我们根据最新的法律法规、监管政策要求，更新了
+          <span id="simple-protocol-list-1"></span>。
+        </div>
+        <br />
+        <div>
+          您可以通过
+          <span id="simple-protocol-list-2"></span>
+          查阅完整的内容，以帮助您充分理解我们处理您个人信息的规则以及您的各项权益和义务。如果您是未满14周岁的未成年人，请您通知您的父母或其他监护人共同阅读上述协议，并在您使用我们的服务前，取得您的父母或其他监护人的同意。
+        </div>
+        <br />
+        <div>如您同意，请点击“同意并继续”，开始接受我们的产品与服务。</div>
+      </div>
+      <div class="protocol-body" id="complex-protocol" style="display: none">
+        <div>感謝您信任並使用智學網產品與服務，我們非常重視並保障您的各項權益！</div>
+        <br />
+        <div>
+          我們根據最新的法律法規、監管政策要求，更新了
+          <span id="complex-protocol-list-1"></span>。
+        </div>
+        <br />
+        <div>
+          您可以通過
+          <span id="complex-protocol-list-2"></span>
+          查閱完整的內容，以幫助您充分理解我們處理您個人信息的規則以及您的各項權益和義務。如果您是未滿14周歲的未成年人，請您通知您的父母或其他監護人共同閱讀上述協議，並在您使用我們的服務前，取得您的父母或其他監護人的同意。
+        </div>
+        <br />
+        <div>如您同意，請點擊「同意並繼續」，開始接受我們的產品與服務。</div>
+      </div>
+      <div class="protocol-footer">
+        <a class="not-agreen" id="notAgreement">不同意</a>
+        <a class="agreen" id="agreenment">
+          <span id="simple-agreement-text">同意并继续</span>
+          <span id="complex-agreement-text" style="display: none">同意並繼續</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 账号冻结弹窗提示 -->
+    <div
+      class="account-freeze-confirm-mask"
+      id="accountFreezeConfirmMask"
+      style="display: none"
+    ></div>
+    <div class="account-freeze-confirm" id="accountFreezeConfirm" style="display: none">
+      <div class="title">提示</div>
+      <div class="message">该账号因长时间未登录已被冻结，申请解冻后可正常使用</div>
+      <div class="footer">
+        <a id="cancelFreezeAccountBtn">取消</a>
+        <a id="freezeAccountBtn">申请解冻</a>
+      </div>
+    </div>
+
+    <!-- 跨域登录失败弹窗提示 -->
+    <div
+      class="no-third-cookie-login-failed-confirm-mask"
+      id="noThirdCookieLoginFailedConfirmMask"
+      style="display: none"
+    ></div>
+    <div class="no-third-cookie-login-failed-confirm" id="noThirdCookieLoginFailedConfirm" style="display: none">
+      <div class="title">提示</div>
+      <div class="message">
+        您的浏览器可能设置了阻止三方cookie，导致登录出现异常。您可以<a id="noThirdCookieloginFAQBtn">调整浏览器三方cookie设置</a>或使用备用登录入口登录
+      </div>
+      <div class="footer">
+        <a id="cancelLoginBtn">取消</a>
+        <a id="noThirdCookieLoginBtn">备用登录入口</a>
+      </div>
+    </div>
+
+    <!-- 跳转弹框提示 -->
+    <div class="jump-url-confirm-mask" id="jumpUrlConfirmMask" style="display: none"></div>
+    <div class="jump-url-confirm" id="jumpUrlConfirm" style="display: none">
+      <div class="header">
+        <img id="jumpCloseIcon" src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/closeIcon.png?2026-08-25T15:41:15.409Z" />
+      </div>
+      <div class="center-content">
+        <div id="jumpTipTxt" class="jump-message"></div>
+        <div id="autoJump" class="auto-jump">
+          <span class="auto-jump-seconds" id="autoJumpSecond"></span>
+          <span class="auto-jump-txt">秒后自动跳转</span>
+        </div>
+      </div>
+      <div class="jump-footer">
+        <div class="jump-btn-cancel" id="cancelJumpUrlBtn">
+          <span>取消</span>
+        </div>
+        <div class="jump-btn-confirm" id="JumpUrlBtn"><span>去登录</span></div>
+      </div>
+    </div>
+
+    <div class="container_login" id="container_login">
+      <div class="section">
+        <div id="loginHead" class="cl_head">
+          <div class="cl_head_in clearfix">
+            <a class="logo fl">
+              <span id="head_logo"><img src="//static.zhixue.com/zhixue.png?2026-08-25T15:41:15.409Z" alt="智学网" /></span>
+            </a>
+            <ul id="head_select" class="id_select fl" style="display: none">
+              <li><a class="on">首页</a></li>
+              <li><a href="./login/pxBrand">品牌</a></li>
+            </ul>
+            <dl class="help_info fr">
+              <dd class="sc_display">
+                <a class="d_app" href="./login/downloadapps/" target="_blank">智学APP下载</a>
+              </dd>
+            </dl>
+          </div>
+        </div>
+        <div class="cl_banner" id="imgPlay">
+          <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0;">智学网登录</h1>
+          <ul class="imgList">
+            <li><a class="clb_3"></a></li>
+            <li style="display: none"><a class="clb_4"></a></li>
+            <li style="display: none"><a class="clb_6"></a></li>
+          </ul>
+          <dl class="btnList"></dl>
+          <div class="cl_login_box">
+            <p id="errorMsg"></p>
+            <div class="cl_login_head clearfix">
+              <span>用户登录</span>
+            </div>
+            <div class="cl_login_switch" id="loginSwitch" data-type="qr">
+              <div class="cl_login_switch_label">
+                <span id="loginSwitchLabel">扫码登录</span>
+              </div>
+              <div class="cl_login_switch_icon qr" id="loginSwitchBtn"></div>
+            </div>
+            <div class="qr_login_panel hide" id="qrLoginPanel">
+              <div class="qr_login_tips">
+                打开<span style="color: #0dc2b3">智学网教师端APP</span><br />在右上角打开扫一扫
+              </div>
+              <div class="qr_code_content">
+                <div class="qr_code" id="qrCode"></div>
+                <div class="qr_code_mask hide" id="qrCodeMask">二维码失效<br />请点击刷新</div>
+                <div class="qr_code_success_mask hide" id="qrCodeSuccessMask">登录成功</div>
+              </div>
+              <div class="qr_login_info" id="qrLoginInfo">
+                请扫描二维码登录
+                <a id="qrCodeRefresh">刷新</a>
+              </div>
+            </div>
+            <div class="cl_login_fill" id="divLogin">
+              <input
+                id="txtUserName"
+                name="txtUserName"
+                class="u_name"
+                type="text"
+                autocomplete="off"
+                placeholder="用户名"
+              />
+              <input
+                id="txtPassword"
+                name="txtPassword"
+                class="u_pwd"
+                type="password"
+                autocomplete="off"
+                placeholder="请输入密码"
+              />
+              <div class="u_code captchaBox" style="display: none" id="panelImageCode">
+                <input
+                  type="text"
+                  id="txtImageCode"
+                  name="txtImageCode"
+                  autocomplete="off"
+                  placeholder="请输入验证码"
+                />
+                <img id="imageCode" src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/yzma.png?2026-08-25T15:41:15.409Z" alt="智学网验证码" />
+              </div>
+              <div class="pwd_remember mt10 clearfix">
+                <div class="fl">
+                  <a class="par_reg" id="regUser">立即注册</a>
+                </div>
+                <div class="lost_pwd fr">
+                  <a id="forget_password">登录遇到问题？</a>
+                </div>
+              </div>
+            </div>
+            <div class="verified_name" id="divName" style="display: none">
+              <input
+                id="txtName"
+                name="txtName"
+                type="text"
+                autocomplete="off"
+                placeholder="请输入您的真实姓名"
+              />
+              <p>您的密码为初始密码，为防止他人恶意操作，需要姓名验证！</p>
+              <a class="btnReturn">&lt;&lt;返回</a>
+            </div>
+            <a id="signup_button">登 录</a>
+            <div class="note_msg">
+              温馨提示：学生用户，用户名和初始密码均为准考证号<br /><span
+                >家长用户，请使用注册时的手机号登录。</span
+              >
+            </div>
+            <div class="thirdparty_tips">
+              <div class="line"></div>
+              <span>第三方账号登录</span>
+            </div>
+            <div class="thirdparty_box">
+              <a
+                ><span class="third_weibo" id="weibo_login_btn"></span
+              ></a>
+              <a style="margin: 0 63px"
+                ><span class="third_wechat" id="wechat_login_btn"></span
+              ></a>
+              <a><span class="third_qq" id="qq_login_btn"></span></a>
+            </div>
+            <div class="download_app_box">
+              <div class="d_app_name clearfix">
+                <a class="teacher" target="_blank" href="./login/downloadapps/#p3">教师APP下载</a>
+                <a class="student" target="_blank" href="./login/downloadapps/#p1">家长APP下载</a>
+              </div>
+            </div>
+          </div>
+          <a class="down_more" id="downMore"></a>
+        </div>
+      </div>
+
+      <div class="section index_section2"></div>
+      <div class="section index_section3"></div>
+      <div class="section index_section4"></div>
+
+      <div class="section new_foot_login">
+        <div class="vertical_out">
+          <div class="vertical_in">
+            <div id="teamPartner" class="team_partner sc_display">
+              <h2>部分合作名校</h2>
+              <div class="partner_name">
+                <ul class="clearfix" id="schoolList"></ul>
+              </div>
+            </div>
+            <div class="zx_slogan sc_display"></div>
+            <div class="copyright_l1 tc" id="foot_copyright"></div>
+            <div class="copyright_l2 tc" id="foot_last_copyright">
+              <a href="http://beian.miit.gov.cn/" target="_blank">皖ICP备18020062号-3</a>
+              <a
+                href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=34019202000140"
+                target="_blank"
+                class="public"
+                >皖公网安备34019202000140号</a
+              >
+              <a href="/tlsysapp/login/license" target="_blank">营业执照</a>
+              <a
+                class="sc_display"
+                href="/tlsysapp/login/agreement/?from=web-container_top"
+                target="_blank"
+                >智学服务条款</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--底部结束-->
+
+    <!-- 实名认证 -->
+    <div id="realNameIdentify" class="identify-wrap">
+      <div class="identify-head">
+        <div class="head-main">
+          <a href="./">
+            <img src="//static.zhixue.com/zhixue.png?2026-08-25T15:41:15.409Z" alt="智学网" />
+          </a>
+        </div>
+      </div>
+
+      <div class="identify">
+        <p class="title">智学网用户实名认证</p>
+        <div class="content">
+          <p>
+            根据《中华人民共和国网络安全法》及相关法律法规的规定，以及教育部、工信部、公安部等有关监管单位的监管要求，网络运营者需落实用户实名制的制度。
+          </p>
+          <p>
+            为此，我们已实现公安部实名认证体系对接，请您按照提示完成真实姓名、身份证号和手机号三要素实名核验。您所填写的信息仅用于实名认证，且我们保证不会泄漏您的实名认证信息。您可以通过
+            <a class="look-policy">《智学网隐私政策》</a>
+            查阅完整的用户隐私政策，帮助您了解个人信息的使用和保护政策。
+          </p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="icon1"></span>
+            <span class="step-span">Step1</span>
+            <span class="step-tip">认证前准备好身份证</span>
+          </div>
+          <div class="point-group"></div>
+          <div class="step">
+            <span class="icon2"></span>
+            <span class="step-span">Step2</span>
+            <span class="step-tip">填写身份证号和对应姓名</span>
+          </div>
+          <div class="point-group"></div>
+          <div class="step">
+            <span class="icon3"></span>
+            <span class="step-span">Step3</span>
+            <span class="step-tip">提交认证后继续使用智学网</span>
+          </div>
+        </div>
+        <div id="idErrorMsg" class="error-msg"><i></i>认证未通过，请检查身份证号和姓名是否正确</div>
+        <div class="footer">
+          <a class="begin-identify">开始认证</a>
+          <a class="change-account">切换其他账号</a>
+        </div>
+      </div>
+    </div>
+
+    <!--身份认证-->
+    <div id="validateIdentity" class="identify-wrap">
+      <div class="identify-head">
+        <div class="head-main">
+          <a href="./">
+            <img src="//static.zhixue.com/zhixue.png?2026-08-25T15:41:15.409Z" alt="智学网" />
+          </a>
+        </div>
+      </div>
+
+      <div class="identify">
+        <div class="validate-id-head">验证身份</div>
+        <!---认证步骤-->
+        <div class="step-container">
+          <div id="stepItemIdentity" class="step-item actived">
+            <!-- <i class="step-index">1</i> -->
+            <span class="step-item-text">1、身份验证</span>
+            <i class="arrow right-arrow"></i>
+          </div>
+          <!-- <i class="step-separator"></i> -->
+          <div id="stepItemPwd" class="step-item">
+            <!-- <i class="step-index">2</i> -->
+            <span class="step-item-text">2、修改密码</span>
+            <i class="arrow left-arrow"></i>
+          </div>
+        </div>
+
+        <!--中间提示-->
+        <p id="validateTipText" class="validate-tip">您的密码为初始密码，请进行身份核对后修改</p>
+
+        <!--验证输入区域-->
+        <div id="areaInput" class="validate-input-container">
+          <div class="validate-input">
+            <span class="input-label">学校所在省：</span>
+            <select id="provinceSelect" class="input select" placeholder="请选择">
+              <!-- <option value="008">安徽省</option> -->
+            </select>
+          </div>
+          <div class="validate-input">
+            <span class="input-label">学生姓名：</span>
+            <input
+              class="input input-origin"
+              id="studentName"
+              name="studentName"
+              type="text"
+              autocomplete="off"
+              placeholder="请输入姓名"
+            />
+          </div>
+          <div class="validate-input code captchaBox" style="display: none">
+            <span class="input-label">验证码：</span>
+            <input
+              class="input repeatNoCode"
+              type="text"
+              autocomplete="off"
+              placeholder="请输入验证码"
+            />
+            <img src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/yzma.png?2026-08-25T15:41:15.409Z" alt="智学网验证码" />
+          </div>
+        </div>
+
+        <!--新密码输入区域-->
+        <div id="newPwdInput" class="validate-input-container pwd-input-container">
+          <div class="validate-input">
+            <span class="input-label">新密码：</span>
+            <input
+              class="input input-origin"
+              id="newPwd"
+              name="newPwd"
+              type="password"
+              autocomplete="off"
+              placeholder="请输入"
+            />
+          </div>
+          <div class="validate-input">
+            <span class="input-label">确认新密码：</span>
+            <input
+              class="input input-origin"
+              id="newPwdConfirm"
+              name="newPwdConfirm"
+              type="password"
+              autocomplete="off"
+              placeholder="请输入"
+            />
+          </div>
+        </div>
+
+        <p id="inputErrorTip" class="input-error-tip"></p>
+
+        <!--按钮下一步/确认修改-->
+        <a id="validateIdBtnNext" class="btn-next">下一步</a>
+      </div>
+    </div>
+
+    <!--侧边按钮-->
+    <div class="side_bar login" id="rightBtn">
+      <a class="cs_online aEm" id="sb_btnOnline"
+        ><span>在线<br />客服</span></a
+      >
+      <a class="download" href="./login/downloadapps/" target="_blank"
+        ><span>下载<br />体验</span></a
+      >
+      <a id="btnBackTop" style="display: none" class="back_top"
+        ><span>返回<br />顶部</span></a
+      >
+    </div>
+
+    <div id="head_imgList" style="display: none">
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_whpj"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_wuhu.png?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_hfpj"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_hefei.png?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_luyang"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_luyang.png?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_yuxi"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_yuxi.jpg?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_ybpj"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_yubei.png?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_sc"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_sc.png?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_puning"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/klogin_logo_puning.png?2026-08-25T15:41:15.409Z"
+      />
+      <img
+        alt="智学网定制登录"
+        class="head_logo_tea_xq1"
+        src="//static.zhixue.com/tlsysapp/public/401007/module/global/images/logo_tea_bigdata.png?2026-08-25T15:41:15.409Z"
+      />
+    </div>
+
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/rc4.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/security.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/sso.all.min.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/qrcode.min.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/log/public/logSDK.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/sso.all.package.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/login.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/device.js?2026-08-25T15:41:15.409Z"></script>
+    <script>
+      (function (window, d, s) {
+        var l = 'EDUCollector';
+        var f = d.getElementsByTagName(s)[0];
+        var j = d.createElement(s);
+        var w = window;
+        w[l] = {};
+        var c = w[l];
+        c._o = function (a) {
+          return function () {
+            // eslint-disable-next-line prefer-rest-params
+            (c._e = c._e || []).push([a, arguments]);
+          };
+        };
+        var e = ['init', 'trackEvent', 'setUserId', 'extendLogInfo'];
+        for (var i in e) {
+          c[e[i]] = c._o.call(null, e[i]);
+        }
+        j.async = true;
+        var theUrl = window.location.href;
+        var pointUrl = '';
+        if (theUrl.indexOf("test.zhixue.com") > -1 || theUrl.indexOf("localhost") > -1) {
+          // 开发/测试
+          pointUrl = "https://test-dcp.ceshiservice.cn/dcp-js/entry.js";
+        } else {
+          // 现网
+          pointUrl = "https://dcp.changyan.com/dcp-js/entry.js";
+        }
+        j.src = pointUrl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script');
+    </script>
+  </body>
+</html>

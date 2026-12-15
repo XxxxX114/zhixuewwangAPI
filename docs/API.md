@@ -154,7 +154,7 @@ GET /routingconfig/reportRoutingConfig/getReportCloudRoutingHostByUserId?token=<
 
 **1) getUserInfo** 响应 `result`：
 ```json
-{"curChildId":"<孩子id>","userId":"<家长id>","userType":"PARENT",
+{"curChildId":"1500000100439335668","userId":"<家长id>","userType":"PARENT",
  "vipLevel":0,"simpleVip":false,"simpleAndNormalVip":false,"vipIntroArea":"A","secUserName":"<孩子姓名>"}
 ```
 
@@ -205,7 +205,7 @@ GET /routingconfig/reportRoutingConfig/getReportCloudRoutingHostByUserId?token=<
    "customForbidDTO":{"forbid_Class_AvgScore":false,"forbid_Class_Rank":false,"forbid_Grade_Rank":false,
       "forbid_Origin_Paper":false,"forbid_Score_PK":false,"forbid_Union_Rank":false,
       "show_Score_Distribution":false,"show_UserLevel":false,"show_WrongTopic_Training":false, ...},
-   "subjectScores":[{"subjectCode":"01","subjectName":"语文","topicSetId":"<paperId>",
+   "subjectScores":[{"subjectCode":"01","subjectName":"语文","topicSetId":"6032ef1f-...",
       "publishTime":1796700833653,"beSubSubject":false,"complain":false}, ...]}}
 ```
 > `subjectScores[].topicSetId` 即该科试卷 ID（`paperId`）。
@@ -369,8 +369,8 @@ GET /routingconfig/reportRoutingConfig/getReportCloudRoutingHostByUserId?token=<
 GET /zhixuebao/zhixuebao/transcript/analysis/main/
     ?subjectCode=02
     &classId=undefined
-    &paperId=<paperId>
-    &examId=<examId>
+    &paperId=73d3d6e1-2ef8-4f3f-9073-07edb7203ce4
+    &examId=66037833-af1d-4067-8a1c-8baea03f710c
     &token=<XToken JWT>
     &startSchoolYear=1786723200000
     &endSchoolYear=1801756799000

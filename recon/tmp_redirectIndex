@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="renderer" content="webkit" />
+    <meta content="text/html;charset=UTF-8" http-equiv="content-type" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta http-equiv="cache-control" content="max-age=600" />
+    <title>智学网</title>
+    <meta name="keywords" content="智学网登录，智学网查分，智学网看成绩，智学网阅卷，智学网成绩" />
+    <meta
+      name="description"
+      content="智学网是通过为学校提供海量题库，智学网阅卷，在线评测等功能收集数据，为学生提供智学网查分，考试报告，试题解析，个性化学习，为家长提供成绩分析，学习周报，教师通知等服务的在线教育平台与应用工具"
+    />
+    <link rel="canonical" href="https://www.zhixue.com/tlsysapp/#/" />
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/module/global/js/jquery/jquery.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/module/global/js/common.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript" src="//static.zhixue.com/tlsysapp/public/401007/login/login/checkValidCas.js?2026-08-25T15:41:15.409Z"></script>
+    <script type="text/javascript">
+      var isApp = (function(){
+        try {
+          var agent = navigator && navigator.userAgent && navigator.userAgent.toLowerCase();
+          var appReg = new RegExp(
+            "\\b(ip(hone|od|ad)|android|harmony|opera m(ob|in)i" +
+            "|windows (phone|ce)|blackberry" +
+            "|s(ymbian|eries60|amsung)|p(laybook|alm|rofile/midp" +
+            "|laystation portable)|nokia|fennec|htc[-_]" +
+            "|up.browser|[1-4][0-9]{2}x[1-4][0-9]{2})\\b"
+          );
+          if (appReg.test(agent)) {
+            return true;
+          }
+          // 判断是否是鸿蒙 Harmony
+          var harmonyReg = new RegExp("harmony");
+          if (harmonyReg.test(agent)) {
+            return true;
+          }
+        } catch (e) {
+        }
+        return false;
+      })();
+            
+      function toAssginClient(next) {
+        if (isApp) {
+          window.location.href = "./mobile_download.html" + next;
+        } else {
+          window.location.href = "./login.html" + next;
+        }
+      }
+
+      function checkWhiteList() {
+        try {
+          return JSON.parse(
+            atob('WyJsb2NhbGhvc3QiLCJ6aGl4dWUuY29tIiwidGVzdC56aGl4dWUuY29tIiwidGVzdDAyLnpoaXh1ZS5jb20iLCJvbnByZS56aGl4dWUuY29tIiwid3d3LnpoaXh1ZS5jb20iLCJlZGMuemhpeHVlLmNvbSIsImV4YW0uemhpeHVlLmNvbSIsImV4YW10ZXN0LnpoaXh1ZS5jb20iLCJqeHN6aHp5LnpoaXh1ZS5jb20iLCJrd2dsemxwZy5qeXl6amsuY24iLCJ4cTEubmNlZHVjLmNuIiwicHVuaW5nLnpoaXh1ZS5jb20iLCJzYy56aGl4dWUuY29tIiwibHV5YW5nLnpoaXh1ZS5jb20iLCJ5YnBqLnpoaXh1ZS5jb20iLCJoZnBqLnpoaXh1ZS5jb20iLCJ6aGl4dWUueXV4aWNsb3VkLmNuIiwid2hwai56aGl4dWUuY29tIiwiamh6aGp5LnpoaXh1ZS5jb20iLCJmemppYW94dWUuY2hhbmd5YW4uY24iLCJxaGZ4LnpoaXh1ZS5jb20iXQ==')
+          ).indexOf(window.location.hostname) > -1;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setSessionStorage(key, value) {
+        try {
+          sessionStorage.setItem(
+            "ZX_COMMON_HEADER_" + key,
+            JSON.stringify(value)
+          );
+        } catch (err) {
+          console.log("set sessionStorage error: ", err);
+        }
+      }
+
+      function judgeChange(nextpage) {
+        var next = nextpage? '?nextpage=' + nextpage : '';
+        if (checkWhiteList()) {
+          toAssginClient(next);
+          return;
+        }
+        $.ajax({
+          url: "/api-container-Manager/web/selectByHostName",
+          type: "get",
+          timeout: 3000,
+          data:{
+            hostName: window.location.hostname || ''
+          },
+          dataType: "json",
+          success: function(data) {
+            if (data && data.errorCode === 0 && data.result) {
+              var customProject = data.result;
+              setSessionStorage("CUSTOM_PROJECT", customProject);
+              var home = customProject.loginHome;
+              if (home) {
+                window.location.href = home + next;
+              } else {
+                window.location.href = "./login_v1.html" + next;
+              }
+            } else {
+              toAssginClient(next);
+            }
+          },
+          error: function() {
+            toAssginClient(next);
+          }
+        });
+      }
+
+      function clearCache() {
+        try {
+          window.sessionStorage.removeItem('ZX_COMMON_HEADER_U_D_S');
+        } catch (err) {
+          console.log('remove sessionStorage error: ', err);
+        }
+      }
+
+      function run() {
+        clearCache();
+
+        var nextpage = Request.QueryString("nextpage");
+        var next = nextpage ? nextpage : "./redirectIndex";
+        $.ajax({
+          url: "./loginState/",
+          type: "get",
+          timeout: 1000,
+          dataType: "json",
+          success: function(data) {
+            if (data && data.result == "success") {
+              document.location.href = decodeURIComponent(next);
+            } else {
+              var casUrl = data["casUrl"];
+              var serviceUrl = data["serviceUrl"];
+              checkValidCas(casUrl, serviceUrl, 1000, function(data) {
+                if (data && data.result == "success") {
+                  document.location.href = decodeURIComponent(next);
+                } else {
+                  judgeChange(nextpage);
+                }
+              });
+            }
+          },
+          error: function() {
+            judgeChange(nextpage);
+          }
+        });
+      }
+
+      run();
+    </script>
+  </head>
+  <body></body>
+</html>

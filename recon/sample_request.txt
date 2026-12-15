@@ -1,0 +1,4 @@
+GET /zhixuebao/zhixuebao/transcript/analysis/main/?examId=66037833-af1d-4067-8a1c-8baea03f710c&classId=undefined&paperId=73d3d6e1-2ef8-4f3f-9073-07edb7203ce4&subjectCode=02&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1aWQiOiIyMzVjNWEyZjI4ZGExN2RmNjdmNmI3MDY2MTQ4ZjYwODk1MThiNiIsImV4cCI6MTc5NzQzMzczMywiaWF0IjoxNzk3MzQ3MzMzfQ.zzjVIvJjd4VM5PrbH4afQpL8uaowDfW123__u9gkcTY&nonce=81461975 HTTP/1.1
+Host: www.zhixue.com
+Referer: https://www.zhixue.com/activitystudy/web-report/index.html?from=web-container_top
+Cookie: JSESSIONID=91E9B8C3B8C1D7A0B93E2357DF56192D; tlsysSessionId=148e39f4-94f3-4d8d-b0d2-b0db25adc17d; pc_client=0; isJump=true; deviceId=ECC38DAB-1652-49D0-9331-2EF35FC7B9A6; JSESSIONID=B187706AB50A505C59512B1633C971BC; ui=1500000100300520742; help_role=parent

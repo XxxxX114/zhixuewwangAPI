@@ -1,0 +1,170 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><script>(function () {
+        if (typeof globalThis === 'object') return;
+        Object.defineProperty(Object.prototype, '_T_', {
+          configurable: true,
+          get: function () {
+            this.globalThis = this;
+            delete Object.prototype._T_;
+          }
+        });
+        _T_;
+      })();</script><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content=是以学生在线学习和云阅卷服务为主体，为广大师生提供海量题库、高速扫描阅卷、在线评测、错题解析、学生个性学习中心等功能的在线教育平台与应用工具。><script>window.__ZX_ARMS_CONFIG__ = {
+        // 上报地址按环境区分，环境标识由构建期注入（见 build/webpack.*.conf.js
+        // 的 armsEnv）。本项目 test / production 的 assetsPublicPath 都是
+        // //{CDNDirectory}static-freshreport/，无法从中区分环境，所以不沿用
+        // 其他工程那种匹配 publicPath 的写法。
+        endpoint:
+          'prod' === 'prod'
+            ? 'https://proj-xtrace-6da55dd1aef7e6fc1f3917af722a065-cn-beijing.cn-beijing.log.aliyuncs.com/rum/web/v2?workspace=default-cms-1237966959879189-cn-beijing&service_id=c6tm64jvv9@15384ed7f917d68468d4b'
+            : 'https://proj-xtrace-9a43897fd15ff69093fef17faa794b-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/rum/web/v2?workspace=default-cms-1792725278973873-cn-hangzhou&service_id=hngumgb0kx@78767d209a874f49727f4',
+        /** prod / gray / pre / daily / local，用于隔离看板数据 */
+        env: 'prod',
+        // 业务发版号（不是 SDK 版本），同源于 CI 的 --civersion。取不到时为空串，
+        // 公共头 zxArmsRum.js 的 isBlank 守卫会跳过，不写入脏值。
+        // 控制台可按它筛选、对比发版前后的性能与错误率；后续若上传 SourceMap
+        // 还原错误堆栈，必须与上传时指定的 version 严格一致。
+        version: '3.0.3254',
+        // 采样率 0~1（可配 0 表示全不采）。测试环境全采，方便自测时必能看到
+        // 自己那条数据；生产按 0.3 降量。注意 JS 错误不受此值影响——公共头
+        // zxArmsRum.js 的 beforeReport 对异常事件一律 100% 上报，这里只作用于
+        // 性能、接口、静态资源等非错误事件。
+        sampleRate: 'prod' === 'prod' ? 0.3 : 1,
+        // 宿主应用可追加 allowedUrls
+        tracingAllowedUrls: [],
+        /** 和后端沟通 请求头还不能加 可能会导致校验不通过 跨域等问题 */
+        tracing: false
+      };</script><!-- 阿里云 ARMS RUM（前端体验监控）独立入口。
+
+     单独成一个入口，宿主可以只 include 这一个、可以按自己的需要决定放在页面的哪个位置。
+     
+     要先于宿主自己的业务脚本装载，才能捕获早期错误和完整性能指标，
+     务必尽量排在 <head> 前面。
+     
+     上报到哪个 ARMS 应用由宿主决定：在 include 本文件之前同步预置
+     window.__ZX_ARMS_CONFIG__（详见 README 与 src/core/zxArmsRum.js 顶部说明），
+     不配即不接入。
+
+     不要加 type="module"：老 360 会静默跳过 module 脚本，导致监控无声失效。 -->
+<script id="zx-arms-rum" src="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zxArmsRum-3f8b162c.js"></script>
+<script type="module" crossorigin src="https://static.zhixue.com/newcommonhead/1.0.1751/assets/intercept-Dx4j7nKD.js"></script>
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/modulepreload-polyfill-B5Qt9EMX.js">
+<!-- <script id="zx-custom-intercept" type="text/javascript"></script> -->
+
+<script id="zx-custom-intercept" src="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zxCustomIntercept-5580db17.js"></script>
+<script defer=defer src=//static.zhixue.com/thirdpart/jquery/jquery.js></script><link id=titleIcon type=image/x-icon rel="shortcut icon"><title>测验报告</title><script defer=defer src=//static.zhixue.com/log/public/logSDK.js></script><link href=//static.zhixue.com/static-freshreport/3.0.3254/static/css/app.8636270967af519b37945b5f684c4be0.css rel=stylesheet></head><body><script type="module" crossorigin src="https://static.zhixue.com/newcommonhead/1.0.1751/assets/header-B1r0-dbh.js"></script>
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/modulepreload-polyfill-B5Qt9EMX.js">
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zhixue-CT2CZcwX.js">
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/polyfills-Bv3x5-SN.js">
+<link rel="stylesheet" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zhixue-DPauUzE_.css">
+<script>
+  try {
+    if (window.parent && window.parent.zx_subAppReady) {
+      window.parent.zx_subAppReady(window);
+    } else if (window.top && window.top.zx_subAppReady) {
+      // 兼容子应用iframe嵌套iframe场景
+      window.top.zx_subAppReady(window);
+    }
+  } catch (e) { }
+  window.highLightHeadMenu = function (menuCode) {
+    window.tempHighLightHeadMenu = menuCode;
+  }
+  window.isDxqrqPackagePromise = []
+  window.isDxqrqPackage = function () {
+    return new Promise(function (resolve, reject) {
+      window.isDxqrqPackagePromise.push(resolve);
+    })
+  }
+</script>
+<div class="header-app-container hidden" id="headerApp"></div>
+<script src="https://www.jyyun.com/ebgnavigation/ebgnavigation.min.js"></script>
+<!-- <script>
+  // 只有在非 wujie 环境下才加载 SDK
+  if (!window.__POWERED_BY_WUJIE__) {
+    var script = document.createElement('script');
+    script.src = 'https://www.jyyun.com/ebgnavigation/ebgnavigation.min.js';
+    document.head.appendChild(script);
+  }
+</script> -->
+
+<script>
+  var msg = {};
+  var events = {};
+  window.HeaderEventListener = {
+    // 订阅
+    on: function (type, fn) {
+      (events[type] || (events[type] = [])).push(fn);
+      if (msg[type] !== void 0) {
+        fn.apply(null, msg[type]);
+      }
+    },
+    // 发布
+    emit: function (type) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      msg[type] = args;
+      var eventList = events[type] || [];
+      for (var i = 0; i < eventList.length; i++) {
+        eventList[i].apply(null, args);
+      }
+    },
+    // 删除
+    off: function (type) {
+      if (events[type]) {
+        events[type] = null;
+      }
+    }
+  };
+  console.log('window.HeaderEventListener', window.HeaderEventListener)
+</script>
+<script>
+    (function (w, d, s) {
+      var l = 'EDUCollector';
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      w[l] = {};
+      var c = w[l];
+      c._o = function (a) {
+        return function () {
+          (c._e = c._e || []).push([a, arguments]);
+        };
+      };
+      var e = ['init', 'trackEvent', 'setUserId', 'extendLogInfo'];
+      for (var i in e) {
+        c[e[i]] = c._o.call(null, e[i]);
+      }
+      j.async = true;
+      j.src = 'https://dcp.changyan.com/dcp-js/entry.js';
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script');
+</script><script type="module" crossorigin src="https://static.zhixue.com/static-web-pt-exam-header/2.0.1034/assets/index-BNJUt3q7.js"></script><link rel="stylesheet" crossorigin href="https://static.zhixue.com/static-web-pt-exam-header/2.0.1034/assets/index-rvf8xZWG.css"><div id="_second-headerApp"></div><div id=app zxfebs=mainApp></div><script type="module" crossorigin src="https://static.zhixue.com/newcommonhead/1.0.1751/assets/footer-sxhE6IIq.js"></script>
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/modulepreload-polyfill-B5Qt9EMX.js">
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zhixue-CT2CZcwX.js">
+<link rel="modulepreload" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/polyfills-Bv3x5-SN.js">
+<link rel="stylesheet" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/zhixue-DPauUzE_.css">
+<link rel="stylesheet" crossorigin href="https://static.zhixue.com/newcommonhead/1.0.1751/assets/footer-X0EaAGIW.css">
+<script>
+  if (window.__POWERED_BY_WUJIE__ || window.__POWERED_BY_ZX_CONTAINER__) {
+    // wujie 环境下隐藏 footer 容器
+    document.addEventListener('DOMContentLoaded', function () {
+      var headerApp = document.getElementById('footerApp');
+      if (headerApp) {
+        headerApp.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+<div id="footerApp" class="footerApp-div hidden"></div><script>function changeTitle() {
+        let title = document.getElementsByTagName('title');
+        let titleIcon = document.getElementById("titleIcon");
+        let description = document.getElementsByName("description");
+        if (title && title.length && window.ZX_COM_CUSTOM_PROJECT) {
+          title[0].innerText = window.ZX_COM_CUSTOM_PROJECT.title + '-测验报告';
+        }
+        if (titleIcon && window.ZX_COM_CUSTOM_PROJECT) {
+          titleIcon.href = window.ZX_COM_CUSTOM_PROJECT.ico;
+        }
+        if (description && description.length && window.ZX_COM_CUSTOM_PROJECT) {
+          description[0].content = window.ZX_COM_CUSTOM_PROJECT.title + description[0].content;
+        }
+      }
+      changeTitle();</script><script type=text/javascript src=//static.zhixue.com/static-freshreport/3.0.3254/static/js/manifest.cf8ba442eaf835061cb7.js></script><script type=text/javascript src=//static.zhixue.com/static-freshreport/3.0.3254/static/js/vendor.96814355689b2c9a6c7e.js></script><script type=text/javascript src=//static.zhixue.com/static-freshreport/3.0.3254/static/js/app.65ef3eb2a9284c591016.js></script></body></html>
